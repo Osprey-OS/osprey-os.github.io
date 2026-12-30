@@ -28,11 +28,11 @@
         <a href="#architecture">Boot &amp; Security</a>
         <a href="#desktops">Desktops</a>
         <a href="#packages">Meta-Packages</a>
-        <a href="#build">Build</a>
+        <a href="#download">Download</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-ghost" href="https://github.com/jacksonstewart/osprey" target="_blank" rel="noopener">Osprey App</a>
-        <a class="btn btn-primary" href="#build">Get Started</a>
+        <a class="btn btn-primary" href="#download">Download ISO</a>
       </div>
     </div>
   </header>
@@ -53,7 +53,7 @@
             desktops, <strong>BlackArch</strong> on demand, and a verified <strong>Limine + UKI</strong> boot chain.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="#build">Build the ISO</a>
+            <a class="btn btn-primary btn-lg" href="#download">Download ISO (2.1 GB)</a>
             <a class="btn btn-secondary btn-lg" href="#architecture">Explore Architecture</a>
           </div>
           <div class="hero-stats">
@@ -250,45 +250,82 @@
       </div>
     </section>
 
-    <!-- Build Guide -->
-    <section class="section" id="build">
+    <!-- Download Section -->
+    <section class="section" id="download">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Quick Start</span>
-          <h2>Build Osprey OS from source</h2>
-          <p>Works natively on Arch, CachyOS, or Athena OS—and boots directly in VMware Workstation, VirtualBox, Proxmox, or QEMU.</p>
+          <span class="eyebrow">Download</span>
+          <h2>Get Osprey OS ready to boot</h2>
+          <p>Download the hybrid UEFI/BIOS ISO directly—no compiling required. Flash it to a USB drive or boot it straight in your hypervisor.</p>
         </div>
 
-        <div class="code-stack">
-          <div class="code-block">
-            <div class="code-header">
-              <span>1. Install ISO build tools</span>
-              <button class="copy-btn" type="button" data-copy="cmd-1">Copy</button>
+        <div class="download-card">
+          <div class="download-top">
+            <div>
+              <div class="release-tag">Latest Build · <code>2026.12.29</code></div>
+              <h3>osprey-os-2026.12.29-x86_64.iso</h3>
+              <div class="download-meta">
+                <span>2.1 GB</span>
+                <span>x86_64 (v3 optimized)</span>
+                <span>UEFI (GRUB) + BIOS (Syslinux)</span>
+                <span>dory installer</span>
+              </div>
             </div>
-            <pre><code id="cmd-1">sudo pacman -S archiso grub syslinux</code></pre>
+            <div class="download-buttons">
+              <a class="btn btn-primary btn-lg" href="https://pub-bf67e66a8c2b4b448f0aaf2788965dd3.r2.dev/iso/osprey-os-2026.12.29-x86_64.iso" download>
+                ↓ Download ISO
+              </a>
+              <a class="btn btn-secondary" href="https://pub-bf67e66a8c2b4b448f0aaf2788965dd3.r2.dev/iso/osprey-os-2026.12.29-x86_64.iso.sha256" download>
+                SHA-256 File
+              </a>
+            </div>
           </div>
 
-          <div class="code-block">
-            <div class="code-header">
-              <span>2. Build the linux-aegis 7.4.0 kernel &amp; osprey-dory installer</span>
-              <button class="copy-btn" type="button" data-copy="cmd-2">Copy</button>
-            </div>
-            <pre><code id="cmd-2">cd linux-aegis &amp;&amp; updpkgsums &amp;&amp; _processor_opt=generic makepkg -sC
-cd ../meta-packages/osprey-dory &amp;&amp; makepkg -s</code></pre>
-          </div>
-
-          <div class="code-block">
-            <div class="code-header">
-              <span>3. Build the hybrid UEFI/BIOS Live ISO</span>
-              <button class="copy-btn" type="button" data-copy="cmd-3">Copy</button>
-            </div>
-            <pre><code id="cmd-3">sudo mkarchiso -v -w work -o out ./osprey-profile</code></pre>
+          <div class="checksum-box">
+            <span class="checksum-label">SHA-256</span>
+            <code id="iso-sha256">ca5363f76146c88c5a5ee6d74565b2c6f1727d194bcb30eab42c685bdda03723</code>
+            <button class="copy-btn" type="button" data-copy="iso-sha256">Copy</button>
           </div>
         </div>
 
-        <div class="note-box">
-          <strong>Hypervisor tip:</strong> Boot <code>out/osprey-os-*.iso</code> in <strong>UEFI mode</strong> (required by <code>dory</code>) with Secure Boot <strong>off</strong> for the Live ISO, 4 GB+ RAM, 2+ vCPUs, and a 30 GB+ disk. After installing via <code>sudo dory</code>, you can enable Secure Boot and enroll the generated MOK cert on first boot.
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="flow-num">STEP 1</span>
+            <h4>Verify the Download</h4>
+            <p>Check the image integrity before flashing:</p>
+            <code>sha256sum -c osprey-os-2026.12.29-x86_64.iso.sha256</code>
+          </div>
+          <div class="step-card">
+            <span class="flow-num">STEP 2</span>
+            <h4>Flash USB or Boot in a VM</h4>
+            <p>Use Ventoy, Rufus, <code>dd</code>, VMware, or VirtualBox. Boot in <strong>UEFI mode</strong> with Secure Boot <strong>off</strong> for the Live ISO (4 GB+ RAM, 30 GB+ disk).</p>
+          </div>
+          <div class="step-card">
+            <span class="flow-num">STEP 3</span>
+            <h4>Install with <code>dory</code></h4>
+            <p>In the Live TTY, run <code>sudo dory</code>, pick your drive and any of the 16 desktops, then reboot into <strong>Limine + signed UKIs</strong>.</p>
+          </div>
         </div>
+
+        <details class="source-details">
+          <summary>Prefer to build the ISO from source instead?</summary>
+          <div class="code-stack">
+            <div class="code-block">
+              <div class="code-header">
+                <span>1. Install ISO build tools</span>
+                <button class="copy-btn" type="button" data-copy="cmd-1">Copy</button>
+              </div>
+              <pre><code id="cmd-1">sudo pacman -S archiso grub syslinux</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-header">
+                <span>2. Build the hybrid UEFI/BIOS Live ISO</span>
+                <button class="copy-btn" type="button" data-copy="cmd-2">Copy</button>
+              </div>
+              <pre><code id="cmd-2">sudo mkarchiso -v -w work -o out ./osprey-profile</code></pre>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
   </main>
