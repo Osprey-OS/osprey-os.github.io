@@ -82,3 +82,32 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
     }
   });
 });
+
+// Auto-refresh download metadata from Cloudflare R2 when latest.json is live.
+(async function loadLatestIso() {
+  try {
+    const res = await fetch("https://pub-bf67e66a8c2b4b448f0aaf2788965dd3.r2.dev/iso/latest.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.filename) {
+      const ver = data.filename.match(/(\d{4}\.\d{2}\.\d{2})/);
+      if (ver) {
+        const el = document.getElementById("iso-version");
+        if (el) el.textContent = ver[1];
+      }
+      const fn = document.getElementById("iso-filename");
+      if (fn) fn.textContent = data.filename;
+    }
+    if (typeof data.size_bytes === "number" && data.size_bytes > 0) {
+      const gb = (data.size_bytes / 1e9).toFixed(2);
+      const sz = document.getElementById("iso-size");
+      if (sz) sz.textContent = `${gb} GB`;
+    }
+    if (data.sha256) {
+      const sha = document.getElementById("iso-sha256");
+      if (sha) sha.textContent = data.sha256;
+    }
+  } catch {
+    // Keep static defaults if latest.json is not live yet or CORS blocks it.
+  }
+})();

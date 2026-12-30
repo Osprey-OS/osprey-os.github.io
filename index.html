@@ -262,33 +262,32 @@
         <div class="download-card">
           <div class="download-top">
             <div>
-              <div class="release-tag">GitHub Releases · <code>Latest</code></div>
-              <h3>osprey-os-x86_64.iso</h3>
+              <div class="release-tag">Cloudflare R2 Direct · <code id="iso-version">Latest</code></div>
+              <h3 id="iso-filename">osprey-os-latest-x86_64.iso</h3>
               <div class="download-meta">
-                <span>xz-compressed (~1.8–2.1 GB)</span>
+                <span id="iso-size">~2.1 GB</span>
                 <span>x86_64 (v3 optimized)</span>
                 <span>UEFI (GRUB) + BIOS (Syslinux)</span>
                 <span>dory installer</span>
               </div>
             </div>
             <div class="download-buttons">
-              <a class="btn btn-primary btn-lg" href="https://github.com/jacksonstewart/osprey-os/releases/latest" target="_blank" rel="noopener">
-                ↓ Download from GitHub Releases
+              <a class="btn btn-primary btn-lg" id="iso-download-btn" href="https://pub-bf67e66a8c2b4b448f0aaf2788965dd3.r2.dev/iso/osprey-os-latest-x86_64.iso" download>
+                ↓ Download ISO
               </a>
-              <a class="btn btn-secondary" href="https://github.com/jacksonstewart/osprey-os/releases" target="_blank" rel="noopener">
-                All Releases
+              <a class="btn btn-secondary" id="iso-sha-btn" href="https://pub-bf67e66a8c2b4b448f0aaf2788965dd3.r2.dev/iso/osprey-os-latest-x86_64.iso.sha256" download>
+                SHA-256 File
               </a>
             </div>
           </div>
 
           <div class="checksum-box">
-            <span class="checksum-label">LOCAL 2026.12.30 SHA-256</span>
+            <span class="checksum-label">SHA-256</span>
             <code id="iso-sha256">10cbc247b9361c2376ef3409d95ae825779506d38901a28d91c4d68c009f6686</code>
             <button class="copy-btn" type="button" data-copy="iso-sha256">Copy</button>
           </div>
           <p style="margin: 0.75rem 0 0; font-size: 0.82rem; color: var(--muted);">
-            Each GitHub Release ships its own matching <code>.sha256</code> checksum and <code>el-torito.txt</code> boot verification report.
-            Note: while <code>jacksonstewart/osprey-os</code> is private, downloading release assets requires GitHub repository access.
+            Direct single-file download hosted on Cloudflare R2 (no split parts, no login required).
           </p>
         </div>
 
@@ -296,8 +295,8 @@
           <div class="step-card">
             <span class="flow-num">STEP 1</span>
             <h4>Verify the Download</h4>
-            <p>Check the image integrity using the release's <code>.sha256</code> file:</p>
-            <code>sha256sum -c osprey-os-*.iso.sha256</code>
+            <p>Check the image integrity using the accompanying <code>.sha256</code> file:</p>
+            <code>sha256sum -c osprey-os-latest-x86_64.iso.sha256</code>
           </div>
           <div class="step-card">
             <span class="flow-num">STEP 2</span>
