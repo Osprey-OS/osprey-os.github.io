@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="badge-clip">
+      <circle cx="256" cy="272" r="168"/>
+    </clipPath>
+
+    <linearGradient id="sky-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#092447"/>
+      <stop offset="46%" stop-color="#1d74bf"/>
+      <stop offset="100%" stop-color="#86d8fa"/>
+    </linearGradient>
+
+    <linearGradient id="wave-mid" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#165a96"/>
+      <stop offset="100%" stop-color="#06254a"/>
+    </linearGradient>
+
+    <linearGradient id="wave-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00a8e8"/>
+      <stop offset="38%" stop-color="#054a8a"/>
+      <stop offset="100%" stop-color="#021429"/>
+    </linearGradient>
+
+    <linearGradient id="ring-outer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="45%" stop-color="#0a4a8a"/>
+      <stop offset="100%" stop-color="#021730"/>
+    </linearGradient>
+
+    <linearGradient id="ring-bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#d2e3f0"/>
+      <stop offset="100%" stop-color="#f2f6fa"/>
+    </linearGradient>
+
+    <linearGradient id="wing-far" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="32%" stop-color="#0284c7"/>
+      <stop offset="72%" stop-color="#0b3b75"/>
+      <stop offset="100%" stop-color="#041b38"/>
+    </linearGradient>
+
+    <linearGradient id="wing-near" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="22%" stop-color="#0b4f94"/>
+      <stop offset="65%" stop-color="#04224a"/>
+      <stop offset="100%" stop-color="#021024"/>
+    </linearGradient>
+
+    <linearGradient id="body-navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c3a70"/>
+      <stop offset="100%" stop-color="#020f21"/>
+    </linearGradient>
+
+    <linearGradient id="plumage-white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d3e3f0"/>
+    </linearGradient>
+
+    <linearGradient id="amber-gold" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="48%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+
+    <radialGradient id="sky-glow" cx="32%" cy="24%" r="58%">
+      <stop offset="0%" stop-color="#d9f4ff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#092447" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="soft-shadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#020b18" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Emblem Ring -->
+  <circle cx="256" cy="272" r="186" fill="url(#ring-outer)" filter="url(#soft-shadow)"/>
+  <circle cx="256" cy="272" r="175" fill="url(#ring-bezel)"/>
+
+  <!-- Inner Circle Backdrop -->
+  <g clip-path="url(#badge-clip)">
+    <rect x="88" y="104" width="336" height="336" fill="url(#sky-bg)"/>
+    <circle cx="256" cy="272" r="168" fill="url(#sky-glow)"/>
+    <path d="M80 288 C158 242, 240 278, 326 268 C374 262, 412 246, 440 232 L440 448 L80 448 Z" fill="url(#wave-mid)" opacity="0.68"/>
+    <path d="M80 304 C166 266, 250 318, 344 294 C382 284, 414 270, 440 258" fill="none" stroke="#c8efff" stroke-width="3" opacity="0.65"/>
+    <path d="M80 308 C166 270, 250 322, 344 298 C382 288, 414 274, 440 262 L440 448 L80 448 Z" fill="url(#wave-front)"/>
+    <path d="M116 330 C186 308, 258 342, 336 322" fill="none" stroke="#48cae4" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+  </g>
+  <circle cx="256" cy="272" r="168" fill="none" stroke="#06284f" stroke-width="2" opacity="0.5"/>
+
+  <!-- Osprey -->
+  <g filter="url(#soft-shadow)">
+    <!-- Far (Left) Wing: sleek soaring primary feathers -->
+    <path d="M236 232
+             C202 184, 152 136, 98 106
+             C82 96, 68 78, 56 54
+             C56 76, 62 96, 74 114
+             C56 102, 42 88, 34 72
+             C36 96, 48 118, 66 134
+             C50 126, 38 114, 32 102
+             C38 128, 54 148, 76 162
+             C62 158, 52 152, 44 144
+             C56 170, 78 188, 106 196
+             C94 198, 82 196, 74 192
+             C98 216, 134 228, 172 228
+             C160 236, 148 240, 136 240
+             C164 252, 200 256, 234 248 Z"
+          fill="url(#wing-far)"/>
+    <!-- Crisp bright upper wing feathers -->
+    <path d="M226 224 C190 176, 142 134, 94 106 C80 98, 70 86, 62 72
+             C74 96, 92 114, 114 128 C148 150, 186 184, 214 224 Z"
+          fill="#7dd3fc" opacity="0.58"/>
+    <!-- Left covert separation lines -->
+    <path d="M174 186 C138 164, 104 144, 78 128" fill="none" stroke="#031a36" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M188 206 C152 190, 118 176, 92 164" fill="none" stroke="#031a36" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <path d="M202 224 C170 214, 138 206, 112 198" fill="none" stroke="#031a36" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Fanned Tail Feathers (tucked sleekly beneath rear body) -->
+    <g>
+      <path d="M294 316 L380 320 C366 336, 338 344, 308 340 Z" fill="url(#plumage-white)"/>
+      <path d="M292 320 L372 344 C354 358, 326 362, 298 350 Z" fill="url(#plumage-white)"/>
+      <path d="M286 324 L354 368 C332 380, 304 378, 282 360 Z" fill="url(#plumage-white)"/>
+      <path d="M278 328 L326 390 C302 398, 278 388, 266 366 Z" fill="url(#plumage-white)"/>
+      <path d="M270 330 L292 402 C270 404, 252 388, 250 364 Z" fill="url(#plumage-white)"/>
+      <path d="M262 330 L254 400 C234 392, 224 370, 232 348 Z" fill="url(#plumage-white)"/>
+      <!-- Subtle tail feather dividers -->
+      <path d="M296 322 L352 332 M292 328 L340 356 M284 334 L318 378 M274 336 L284 388 M264 334 L250 386"
+            fill="none" stroke="#8aa8c4" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+      <!-- Soft tail base shadow from body -->
+      <path d="M242 324 C264 338, 292 336, 312 318 L296 340 C272 348, 250 344, 238 332 Z" fill="#041b38" opacity="0.35"/>
+    </g>
+
+    <!-- Streamlined Aerodynamic Body + Neck Merging into Head -->
+    <path d="M180 220
+             C186 202, 206 196, 228 202
+             C248 208, 264 222, 280 242
+             C302 270, 308 302, 296 324
+             C284 344, 256 346, 236 328
+             C214 308, 204 276, 198 256
+             C192 246, 184 238, 178 232 Z"
+          fill="url(#body-navy)"/>
+
+    <!-- White Osprey Head & Feathered Nape Ruff Merging Down Chest -->
+    <path d="M174 226
+             C180 206, 198 194, 220 198
+             C236 200, 250 212, 258 228
+             L246 226 L254 238 L240 236 L248 250
+             C234 252, 220 258, 212 272
+             C208 260, 200 248, 190 242
+             C182 236, 176 232, 174 226 Z"
+          fill="url(#plumage-white)"/>
+
+    <!-- Signature Sleek Osprey Eye Mask Stripe -->
+    <path d="M180 220
+             C198 218, 218 224, 238 234
+             C246 238, 254 240, 262 236
+             C254 246, 240 248, 224 242
+             C208 236, 192 230, 178 228 Z"
+          fill="#052142"/>
+
+    <!-- Fierce Hooked Beak -->
+    <path d="M178 217
+             C160 220, 146 230, 143 246
+             C152 238, 162 234, 172 234
+             L180 233 Z"
+          fill="url(#amber-gold)"/>
+    <path d="M176 232
+             C164 234, 156 239, 151 247
+             C162 244, 172 241, 182 240 Z"
+          fill="#c25900"/>
+    <!-- Cere highlight -->
+    <path d="M176 218 C166 221, 158 226, 154 232" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Fierce Osprey Eye + Brow Ridge -->
+    <path d="M182 214 L196 219" fill="none" stroke="#041933" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="190" cy="221" r="4.8" fill="#fbbf24" stroke="#031326" stroke-width="1.4"/>
+    <circle cx="189.2" cy="221" r="2.2" fill="#020c1b"/>
+    <circle cx="188.4" cy="219.8" r="0.9" fill="#ffffff"/>
+
+    <!-- Near (Right) Wing Sweeping Dynamically Over Upper Shoulder -->
+    <path d="M250 238
+             C292 192, 354 142, 412 110
+             C430 100, 446 78, 458 48
+             C460 72, 452 96, 438 114
+             C456 102, 470 86, 478 68
+             C476 96, 464 118, 444 136
+             C460 128, 472 116, 478 104
+             C472 130, 454 152, 432 166
+             C446 162, 458 156, 464 148
+             C450 176, 426 196, 396 206
+             C408 208, 420 206, 428 202
+             C402 228, 366 244, 326 248
+             C338 254, 350 256, 360 254
+             C326 270, 286 276, 252 262 Z"
+          fill="url(#wing-near)"/>
+    <!-- Crisp Cyan Leading-Edge Accent on Right Wing -->
+    <path d="M262 232 C304 188, 362 142, 416 112 C434 102, 446 86, 454 68"
+          fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+    <!-- Subtle inner feather highlights -->
+    <path d="M322 200 C360 174, 398 150, 430 132 M308 220 C346 200, 382 182, 414 168 M290 238 C326 226, 358 216, 388 208"
+          fill="none" stroke="#00b4d8" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Slender Grasping Talons -->
+    <g stroke="#3d1900" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Rear leg & curved claws -->
+      <path d="M266 322 L256 346
+               C248 346, 240 352, 236 364
+               C242 356, 248 354, 252 356
+               C248 364, 248 374, 252 384
+               C256 372, 260 364, 264 360
+               C268 366, 270 374, 272 380
+               C276 368, 274 354, 266 348
+               L280 326 Z"
+            fill="url(#amber-gold)"/>
+      <!-- Front leg & curved claws -->
+      <path d="M236 312 L222 336
+               C212 336, 202 342, 196 356
+               C204 348, 212 346, 216 348
+               C212 356, 210 366, 214 376
+               C220 364, 224 356, 228 352
+               C232 358, 234 366, 234 372
+               C240 360, 238 346, 232 340
+               L250 318 Z"
+            fill="url(#amber-gold)"/>
+    </g>
+    <!-- Crisp black talon tips -->
+    <path d="M196 356 L192 362 L201 354 Z M214 376 L212 383 L218 374 Z M234 372 L235 379 L238 370 Z
+             M236 364 L232 370 L241 362 Z M252 384 L250 391 L256 382 Z M272 380 L273 387 L276 378 Z"
+          fill="#111827"/>
+  </g>
+</svg>

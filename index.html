@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osprey OS — Purple Team Security Distribution</title>
+  <meta name="description" content="Osprey OS is a lean Purple Team pentesting and host-defense Linux distro based on Athena OS and CachyOS, featuring linux-aegis 7.4.0, Limine + signed UKIs, and dory with 16 desktop environments." />
+  <meta property="og:title" content="Osprey OS — Purple Team Security Distribution" />
+  <meta property="og:description" content="Offensive speed. Native host defense. Built on CachyOS, Athena OS, BlackArch, and Limine." />
+  <meta property="og:image" content="assets/osprey-logo.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/osprey-logo.svg" />
+  <link rel="icon" type="image/png" href="assets/osprey-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/osprey-logo.svg" alt="Osprey OS logo" width="36" height="36" />
+        <span>Osprey <strong>OS</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#architecture">Boot &amp; Security</a>
+        <a href="#desktops">Desktops</a>
+        <a href="#packages">Meta-Packages</a>
+        <a href="#build">Build</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/jacksonstewart/osprey" target="_blank" rel="noopener">Osprey App</a>
+        <a class="btn btn-primary" href="#build">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Kernel <code>linux-aegis 7.4.0</code> · Limine + Signed UKIs
+          </div>
+          <h1>Offensive speed.<br /><span class="gradient-text">Native host defense.</span></h1>
+          <p class="hero-subtitle">
+            Osprey OS is a lean <strong>Purple Team</strong> cybersecurity distribution combining
+            <strong>CachyOS x86-64-v3</strong> performance, <strong>Athena OS</strong> tooling and
+            desktops, <strong>BlackArch</strong> on demand, and a verified <strong>Limine + UKI</strong> boot chain.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#build">Build the ISO</a>
+            <a class="btn btn-secondary btn-lg" href="#architecture">Explore Architecture</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>7.4.0</strong>
+              <span>linux-aegis BORE</span>
+            </div>
+            <div class="stat">
+              <strong>16</strong>
+              <span>Desktop Environments</span>
+            </div>
+            <div class="stat">
+              <strong>0</strong>
+              <span>systemd-boot</span>
+            </div>
+            <div class="stat">
+              <strong>v3</strong>
+              <span>x86-64 Optimized</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="emblem-stage">
+            <div class="orbit-ring orbit-1"></div>
+            <div class="orbit-ring orbit-2"></div>
+            <img class="hero-logo" src="assets/osprey-logo.svg" alt="Osprey OS emblem" width="340" height="340" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Core Stack</span>
+          <h2>Built lean for real engagements</h2>
+          <p>No bloated pre-installed tool dumps—just tuned performance, verifiable boot integrity, and modular security roles.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>CachyOS-Tuned Kernel 7.4.0</h3>
+            <p>Ships <code>linux-aegis-offensive</code> (with optional <code>-hardened</code>)—built on the CachyOS patchset with BORE scheduling, <code>-O3</code>, 1000Hz timer, AppArmor, and Kali WiFi injection patches rebased for Linux 7.4.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Limine + Signed UKIs</h3>
+            <p>GRUB/Syslinux powers the Live ISO while installed systems boot via <strong>Limine v12</strong> chainloading signed Unified Kernel Images with <code>shim</code>/MOK Secure Boot, BLAKE2B config enrollment, and optional TPM2 PCR measurement.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">👁️</div>
+            <h3>Purple Team Runtime</h3>
+            <p>Kernel and <code>sysctl</code> defaults preserve <code>fanotify</code>, raised <code>inotify</code> watch limits, and eBPF JIT readiness—engineered to pair with the Qt6/C++ <strong>Osprey</strong> threat-detection app.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3><code>dory</code> Installer &amp; 16 DEs</h3>
+            <p>Uses a Limine-patched fork of Athena's Ratatui terminal installer (<code>osprey-dory</code>) with full screen-reader accessibility and your choice of 16 desktop environments and tiling window managers.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📦</div>
+            <h3>Lean Meta-Packages</h3>
+            <p>Pull BlackArch and custom packages only when you need them via modular roles: <code>osprey-recon</code>, <code>osprey-web</code>, <code>osprey-reversing</code>, and <code>osprey-defense</code>.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🧪</div>
+            <h3>Lab &amp; Isolation Ready</h3>
+            <p>Pre-wired with QEMU/KVM, <code>libvirt</code>, Podman, and Distrobox so risky targets, exploits, and incompatible toolchains stay isolated from your host system.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boot & Security Architecture -->
+    <section class="section section-alt" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Boot Chain</span>
+          <h2>End-to-end verified boot without <code>systemd-boot</code></h2>
+          <p>Clean separation between the portable hybrid Live ISO and the cryptographically verified installed system.</p>
+        </div>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="flow-num">01</span>
+            <h4>Live ISO</h4>
+            <p>Hybrid UEFI (<strong>GRUB</strong>) + legacy BIOS (<strong>Syslinux</strong>) image built with <code>archiso</code>.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="flow-num">02</span>
+            <h4><code>osprey-dory</code></h4>
+            <p>Partitions <code>/efi</code>, configures Btrfs/LUKS/TPM2, and installs your chosen desktop.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="flow-num">03</span>
+            <h4><code>shim</code> + Limine</h4>
+            <p>MS-signed <code>shim</code> loads signed Limine; <code>limine-enroll-config</code> locks <code>limine.conf</code> with BLAKE2B.</p>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-step">
+            <span class="flow-num">04</span>
+            <h4>Signed UKI</h4>
+            <p><code>rebuild-ukis</code> signs <code>linux-aegis-offensive.efi</code> with <code>sbsign</code> + TPM2 PCR hooks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Environments -->
+    <section class="section" id="desktops">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Choose Your Workspace</span>
+          <h2>All 16 Athena OS desktop environments</h2>
+          <p>The Live ISO stays lean in TTY mode; select your preferred full desktop or tiling WM during <code>sudo dory</code> installation.</p>
+        </div>
+
+        <div class="de-groups">
+          <div class="de-panel">
+            <h3>Athena-Configured</h3>
+            <div class="chip-grid">
+              <span class="chip chip-accent">GNOME</span>
+              <span class="chip chip-accent">KDE Plasma</span>
+              <span class="chip chip-accent">Cinnamon</span>
+              <span class="chip chip-accent">MATE</span>
+              <span class="chip chip-accent">XFCE Refined</span>
+              <span class="chip chip-accent">XFCE Picom</span>
+              <span class="chip chip-accent">Bspwm</span>
+            </div>
+          </div>
+          <div class="de-panel">
+            <h3>Arch &amp; CachyOS Upstream</h3>
+            <div class="chip-grid">
+              <span class="chip">Hyprland</span>
+              <span class="chip">Sway</span>
+              <span class="chip">i3</span>
+              <span class="chip">Budgie</span>
+              <span class="chip">LXQt</span>
+              <span class="chip">Awesome</span>
+              <span class="chip">Herbstluftwm</span>
+              <span class="chip">Enlightenment</span>
+              <span class="chip">Onyx</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Meta-Packages -->
+    <section class="section section-alt" id="packages">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Modular Tooling</span>
+          <h2>Install only the roles you need</h2>
+          <p>Keep the base image fast and clean, then layer offensive or defensive meta-packages from Arch, CachyOS, and BlackArch.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Osprey meta-packages">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="recon">osprey-recon</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="web">osprey-web</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="reversing">osprey-reversing</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="defense">osprey-defense</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="dory">osprey-dory</button>
+        </div>
+
+        <div class="tab-card" id="tab-content" role="tabpanel">
+          <!-- Populated cleanly via JS (with default fallback in HTML) -->
+          <div class="tab-meta">
+            <h3>osprey-recon</h3>
+            <p>Reconnaissance and network discovery meta-package.</p>
+          </div>
+          <div class="tool-columns">
+            <div>
+              <h4>Depends</h4>
+              <ul class="tool-list">
+                <li>nmap</li><li>rustscan</li><li>masscan</li><li>whois</li>
+                <li>bind</li><li>traceroute</li><li>tcpdump</li><li>wireshark-cli</li>
+                <li>arp-scan</li><li>netdiscover</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Optional</h4>
+              <ul class="tool-list">
+                <li>amass</li><li>subfinder</li><li>theharvester</li><li>wireshark-qt</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build Guide -->
+    <section class="section" id="build">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Quick Start</span>
+          <h2>Build Osprey OS from source</h2>
+          <p>Works natively on Arch, CachyOS, or Athena OS—and boots directly in VMware Workstation, VirtualBox, Proxmox, or QEMU.</p>
+        </div>
+
+        <div class="code-stack">
+          <div class="code-block">
+            <div class="code-header">
+              <span>1. Install ISO build tools</span>
+              <button class="copy-btn" type="button" data-copy="cmd-1">Copy</button>
+            </div>
+            <pre><code id="cmd-1">sudo pacman -S archiso grub syslinux</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>2. Build the linux-aegis 7.4.0 kernel &amp; osprey-dory installer</span>
+              <button class="copy-btn" type="button" data-copy="cmd-2">Copy</button>
+            </div>
+            <pre><code id="cmd-2">cd linux-aegis &amp;&amp; updpkgsums &amp;&amp; _processor_opt=generic makepkg -sC
+cd ../meta-packages/osprey-dory &amp;&amp; makepkg -s</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>3. Build the hybrid UEFI/BIOS Live ISO</span>
+              <button class="copy-btn" type="button" data-copy="cmd-3">Copy</button>
+            </div>
+            <pre><code id="cmd-3">sudo mkarchiso -v -w work -o out ./osprey-profile</code></pre>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Hypervisor tip:</strong> Boot <code>out/osprey-os-*.iso</code> in <strong>UEFI mode</strong> (required by <code>dory</code>) with Secure Boot <strong>off</strong> for the Live ISO, 4 GB+ RAM, 2+ vCPUs, and a 30 GB+ disk. After installing via <code>sudo dory</code>, you can enable Secure Boot and enroll the generated MOK cert on first boot.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/osprey-logo.svg" alt="Osprey OS logo" width="28" height="28" />
+        <div>
+          <strong>Osprey OS</strong>
+          <p>Purple Team Arch/Athena/CachyOS-based distribution.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/jacksonstewart/osprey" target="_blank" rel="noopener">Osprey App</a>
+        <a href="https://github.com/jacksonstewart/linux-aegis" target="_blank" rel="noopener">linux-aegis</a>
+        <a href="https://github.com/jacksonstewart/dory" target="_blank" rel="noopener">dory (Limine)</a>
+      </div>
+      <p class="footer-legal">
+        Built with respect to upstream open-source licenses (MIT, GPLv2, GPLv3) from
+        Athena OS, CachyOS, BlackArch, Arch Linux, and Limine.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
