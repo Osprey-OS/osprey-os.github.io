@@ -138,8 +138,9 @@ p code, li code, .badge code, .note-box code {
   transition: color 0.18s ease;
 }
 
-.nav-links a:hover {
-  color: var(--text);
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cyan);
 }
 
 .nav-actions {
